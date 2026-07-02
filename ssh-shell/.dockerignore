@@ -1,0 +1,15 @@
+.venv/
+.ssh/
+data/
+__pycache__/
+*.pyc
+*.pyo
+.ruff_cache/
+dist/
+.git/
+.gitignore
+README.md
+pyproject.toml
+uv.lock
+portfolio
+*.exe

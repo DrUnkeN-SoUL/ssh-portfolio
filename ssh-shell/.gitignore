@@ -1,0 +1,11 @@
+# Docker / Host Key
+data/host_key
+.ssh/
+
+# Go
+ssh-portfolio
+portfolio
+*.exe
+*.test
+*.out
+vendor/

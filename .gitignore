@@ -1,0 +1,35 @@
+# Binaries
+ssh-portfolio
+ssh-shell/ssh-portfolio
+ssh-shell/portfolio
+*.exe
+*.test
+*.out
+
+# Go
+vendor/
+go.work
+go.work.sum
+
+# Docker / runtime data
+data/
+ssh-shell/data/
+
+# SSH host keys (private keys must never be committed)
+.ssh/
+ssh-shell/.ssh/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.*

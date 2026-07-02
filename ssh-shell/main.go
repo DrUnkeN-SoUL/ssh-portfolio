@@ -931,8 +931,23 @@ func (m *model) renderAbout() string {
 	for _, f := range facts {
 		iconStr := lipgloss.NewStyle().Foreground(f.col).Bold(true).Render(" " + f.icon + " ")
 		labelStr := sWhite.Bold(true).Render(f.label + ": ")
-		valStr := lipgloss.NewStyle().Foreground(f.col).Render(wrap(f.val, factW))
-		flines = append(flines, iconStr+labelStr+valStr)
+		prefixLen := 3 + len(f.label) + 2
+		valW := factW - prefixLen
+		if valW < 10 {
+			valW = 10
+		}
+		wrapped := wrap(f.val, valW)
+		lines := strings.Split(wrapped, "\n")
+		var valBuilder strings.Builder
+		for i, line := range lines {
+			styledLine := lipgloss.NewStyle().Foreground(f.col).Render(line)
+			if i == 0 {
+				valBuilder.WriteString(iconStr + labelStr + styledLine)
+			} else {
+				valBuilder.WriteString("\n" + strings.Repeat(" ", prefixLen) + styledLine)
+			}
+		}
+		flines = append(flines, valBuilder.String())
 	}
 	sb.WriteString(lipgloss.NewStyle().
 		Border(lipgloss.RoundedBorder()).BorderForeground(cGreen).
@@ -976,13 +991,21 @@ func (m *model) renderExperience() string {
 		bulletW := availW - 4
 		for _, b := range e.bullets {
 			bullet := lipgloss.NewStyle().Foreground(borderCol).Bold(true).Render("  ▸ ")
-			body.WriteString(bullet + sWhite.Render(wrap(b, bulletW)) + "\n")
+			wrapped := wrap(b, bulletW)
+			lines := strings.Split(wrapped, "\n")
+			for i, line := range lines {
+				if i == 0 {
+					body.WriteString(bullet + sWhite.Render(line) + "\n")
+				} else {
+					body.WriteString("    " + sWhite.Render(line) + "\n")
+				}
+			}
 		}
 		tags := make([]string, len(e.stack))
 		for i, t := range e.stack {
 			tags[i] = e.tagStyle(t)
 		}
-		body.WriteString("\n  " + strings.Join(tags, " "))
+		body.WriteString("\n  " + wrapTags(tags, e.stack, availW-4))
 
 		sb.WriteString(lipgloss.NewStyle().
 			Border(lipgloss.ThickBorder()).BorderForeground(borderCol).
@@ -1028,9 +1051,17 @@ func (m *model) renderProjects() string {
 			highlightBadge + "\n" +
 			"      " + sDim2.Italic(true).Render(wrap(p.org, orgW))
 
-		body := "\n" + sWhite.Render(wrap(p.desc, textW)) + "\n\n" +
-			sDim2.Render("Stack  ") +
-			tagStyles[i%len(tagStyles)].Render(wrap(p.stack, textW-8))
+		body := "\n" + sWhite.Render(wrap(p.desc, textW)) + "\n\n"
+		wrappedStack := wrap(p.stack, textW-8)
+		stackLines := strings.Split(wrappedStack, "\n")
+		for idx, line := range stackLines {
+			styledLine := tagStyles[i%len(tagStyles)].Render(line)
+			if idx == 0 {
+				body += sDim2.Render("Stack  ") + styledLine
+			} else {
+				body += "\n       " + styledLine
+			}
+		}
 
 		sb.WriteString(lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).BorderForeground(borderCol).
@@ -1276,8 +1307,11 @@ func (m *model) renderContact() string {
 	maxH := vh - titleBoxH - 5 // 1 + 2 newlines + 2 border lines
 	
 	// Enforce that the box must at least fit the contact content and badge row (8 lines)
-	// so the badges never overflow the bottom border.
+	// and the QR code box (qrH) so they stay the same height and contents never overflow.
 	minRequiredH := contactContentH + 1
+	if qrH > minRequiredH {
+		minRequiredH = qrH
+	}
 	if maxH < minRequiredH {
 		maxH = minRequiredH
 	}

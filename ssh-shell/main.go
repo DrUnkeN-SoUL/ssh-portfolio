@@ -152,45 +152,45 @@ type project struct {
 
 var experiences = []experience{
 	{
-		role: "Backend Engineer", company: "CloudPositive  ☁  Pre-Launch Startup",
+		role: "Full-Stack Developer", company: "CloudPositive  ☁",
 		period: "Nov 2023 – Present", note: "Remote · Full-time",
 		bullets: []string{
-			"Architected a tenant-segregated, event-driven FastAPI backend using SQLAlchemy and Alembic",
-			"Designed and maintained AWS ECS services, EC2 instance auto-scaling, RDS databases, and EventBridge cron actions",
-			"Engineered credential-less AWS onboarding using dynamic CloudFormation templates, IAM AssumeRole trust relationships, and SQS-triggered ingestion pipelines",
-			"Deployed ingestion engines using Amazon S3, AWS Glue, and Amazon Athena to analyze CUR (Cost & Usage Reports) data",
-			"Built AWS account cost validation microservices running on AWS Lambda as ASGI serverless API servers",
-			"Built credential-less GCP integration querying BigQuery billing exports directly using GCP IAM service accounts and Compute Engines",
-			"Built credential-less Azure onboarding generating dynamic ARM templates with Entra ID tenant app service principals to extract data via Pandas and PyArrow",
-			"Maintained AWS pre-deployment cost prediction integrations in GitHub using LangChain and custom AI checks",
-			"Managed server infrastructure (AWS EC2 & GCP Compute Engine) using Auto Scaling Groups, Grafana, Loki, and Prometheus",
+			"Architected multi-tenant FastAPI backend with dynamic per-tenant MySQL schema isolation and role-specific dashboards",
+			"Designed 20+ modular data ingestion pipelines covering AWS (Cost Explorer, Trusted Advisor, Compute Optimiser), GCP (BigQuery billing export), and Azure Cost Management, orchestrated via AWS SQS",
+			"Engineered secretless multi-cloud onboarding: AWS (IAM roles, no stored credentials), GCP (service accounts BigQuery billing export), Azure (multi-tenant app registration with admin consent + ARM template provisioning)",
+			"Built multi-cloud account validation service deployed with Docker and Terraform",
+			"Developed real-time alerting module with OpenSearch monitors, configurable thresholds, and webhook notification channels",
+			"Built AI cost estimation PoC using OpenAI GPT-4o-mini with structured JSON output and multi-step pipeline",
+			"Deployed microservices on AWS ECS with RDS MySQL, SQS, and OpenSearch; authored provisioning scripts and Ansible playbooks",
+			"Managing end-to-end observability: Prometheus alerting, Grafana dashboards, Loki log aggregation, Beyla eBPF auto-instrumentation",
 		},
-		stack:    []string{"FastAPI", "AWS (Lambda/Athena/Glue/SQS/ECS/EC2/RDS)", "GCP (BigQuery/Compute Engine)", "Azure (ARM/Entra ID)", "Terraform", "Grafana/Loki/Prometheus", "LangChain", "Pandas/PyArrow"},
+		stack:    []string{"Python", "FastAPI", "AWS (ECS,RDS,Lambda,SQS,OpenSearch)", "GCP (BigQuery,IAM)", "Azure (Cost Mgmt,ARM)", "MySQL", "Docker", "Terraform", "Prometheus", "Grafana", "OpenAI"},
 		tagStyle: func(s string) string { return sTagCyan.Render(s) },
 	},
 	{
-		role: "Full-Stack Developer (Contract)", company: "Adfolks  ☁  Dubai Govt CDA Client",
+		role: "Full-Stack Developer", company: "Community Development Authority, Dubai  🇦🇪",
 		period: "Dec 2025", note: "Remote · Contract",
 		bullets: []string{
-			"Developed a bilingual (Arabic/English) event and quiz management platform supporting the Guinness World Record Emirati Sign Language initiative",
-			"Built secure authentication/authorization pipelines, admin panels, and reCAPTCHA v2 verification flows in Next.js",
-			"Developed a dynamic event capacity tracker and progressive quiz validation engine for event attendees",
-			"Engineered a serverless PDF certificate generation service using headless Chrome on the backend to dynamically render and issue official Arabic/English certificates",
-			"Deployed and managed application containers on Microsoft Azure cloud infrastructure using Docker",
+			"Built and deployed the official CDA platform (dcsl.cda.gov.ae) that earned a Guinness World Record for highest online member participation",
+			"Developed and Dockerised Next.js app with multi-stage builds for Azure; implemented full i18n (English/Arabic RTL)",
+			"Built passwordless magic-link authentication with reCAPTCHA verification flows",
+			"Designed PostgreSQL schema with audit logging for event and quiz management",
+			"Engineered a dynamic event capacity tracker and progressive quiz validation engine for attendees",
 		},
-		stack:    []string{"Next.js", "PostgreSQL", "SendGrid", "reCAPTCHA v2", "Headless Chrome", "Azure", "Docker"},
+		stack:    []string{"Next.js", "TypeScript", "PostgreSQL", "Docker", "Azure", "SendGrid", "next-intl", "reCAPTCHA"},
 		tagStyle: func(s string) string { return sTagOrange.Render(s) },
 	},
 	{
 		role: "Contract Full-Stack Developer", company: "Exotic-Green  🇦🇹  Austria",
-		period: "2024", note: "Sole Developer · Remote · Part-time Contract",
+		period: "2024", note: "Sole Developer · Remote · Contract",
 		bullets: []string{
-			"Designed and built a full warehouse management system, executing a full-stack migration across multiple phases",
-			"Phase 1: Developed a FastAPI backend (SQLAlchemy, Alembic, JWT) with AWS Cognito, and a Next.js 14 frontend using NextAuth v5 (beta) and Google Sign-On",
-			"Phase 2: Added webcam barcode scanning integration via ZXing-JS, Zod schema validation, and redesigned UI with React & shadcn",
-			"Frappe Migration: Led transition of the entire codebase to the Frappe framework, deploying with Neon DB (Serverless Postgres), Redis, Nginx, and Frappe's native cookie-based authentication",
+			"Sole developer for a full-stack warehouse management platform built for an Austrian supermarket chain",
+			"Built FastAPI backend with inventory management, batch/best-before-expiry tracking, compliance protocols, and APScheduler-based auto-logger",
+			"Developed Next.js frontend with webcam barcode scanning (ZXing), PDF report generation, and AWS Cognito OAuth2 + email/password authentication",
+			"Led complete v2 redesign with Vitest unit tests, Playwright E2E tests, and web-vitals monitoring",
+			"Containerised full platform (FastAPI, Next.js, PostgreSQL, Redis) with Docker Compose for dev and production",
 		},
-		stack:    []string{"Frappe", "FastAPI", "Next.js 14-16", "Neon DB", "Redis", "AWS Cognito", "Nginx", "Zod", "ZXing-JS"},
+		stack:    []string{"Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Redis", "AWS Cognito", "shadcn/ui", "Docker"},
 		tagStyle: func(s string) string { return sTagGreen.Render(s) },
 	},
 	{
@@ -199,11 +199,11 @@ var experiences = []experience{
 		bullets: []string{
 			"Engineered core FastAPI backend modules managing organization, blueprint, and VM migration lifecycles",
 			"Integrated Keycloak OAuth2/OIDC SSO with custom themes and PostgreSQL token exchange",
-			"Built Next.js 14 dashboards featuring React Flow topology maps and ApexCharts visualization",
+			"Built Next.js dashboards featuring React Flow topology maps and ApexCharts visualization",
 			"Polished responsive SaaS interface utilizing Radix UI, TanStack Table, and Framer Motion",
 			"Deployed SaaS frontend on Cloudflare and validated VM migration workflows end-to-end",
 		},
-		stack:    []string{"Python", "FastAPI", "Next.js 14", "TypeScript", "Keycloak", "PostgreSQL", "AWS ECS Fargate", "Cloudflare"},
+		stack:    []string{"Python", "FastAPI", "Next.js", "TypeScript", "Keycloak", "PostgreSQL", "AWS ECS Fargate", "Cloudflare"},
 		tagStyle: func(s string) string { return sTagPurple.Render(s) },
 	},
 	{
@@ -220,29 +220,29 @@ var experiences = []experience{
 
 var projects = []project{
 	{
-		icon: "☁", name: "Multi-Cloud Cost Management Platform", org: "CloudPositive",
-		desc:  "Enterprise SaaS for cost governance across AWS, Azure & GCP. Per-tenant schema isolation, 20+ SQS-orchestrated pipelines, secretless multi-cloud onboarding (IAM/service-accounts/Azure-AD), OpenSearch alerting, GPT-4o-mini AI cost estimation PoC.",
+		icon: "☁", name: "Multi-Cloud Cost Management Platform", org: "Thoughtroutes · CloudPositive",
+		desc:  "Production enterprise SaaS for cost governance across AWS, Azure, and GCP. Multi-tenant API with per-tenant schema isolation, 20+ pipeline ingestion engine (SQS-orchestrated), secretless multi-cloud onboarding (IAM/service-accounts/Azure-AD multi-tenant app registration with admin consent + ARM), OpenSearch alerting, AI cost estimation PoC with GPT-4o-mini.",
 		stack: "Python · FastAPI · React 18 · AWS (ECS,RDS,SQS,Lambda,OpenSearch) · GCP (BigQuery,IAM) · Azure (Cost Mgmt,ARM) · MySQL · Terraform · Docker · OpenAI",
 	},
 	{
 		icon: "🏭", name: "Warehouse Management System", org: "Exotic-Green, Austria — Sole Developer",
-		desc:  "Full-stack WMS built independently for an Austrian supermarket chain. Highlights: APScheduler auto-compliance logging, webcam barcode scanning, PDF reports, v2 rebuild in Next.js 16 with Vitest + Playwright + web-vitals performance monitoring.",
-		stack: "Python · FastAPI · Next.js 16 · TypeScript · PostgreSQL · Redis · AWS Cognito · Docker",
+		desc:  "Full-stack warehouse platform for an Austrian supermarket chain. Dockerised deployment, APScheduler compliance logging, barcode scanning, PDF reports, and v2 rebuild with automated testing and web-vitals monitoring.",
+		stack: "Python · FastAPI · Next.js · TypeScript · PostgreSQL · Redis · AWS Cognito · Docker",
 	},
 	{
-		icon: "🤖", name: "AI Medicine Reminder Bot", org: "Personal · AWS Durable Functions (re:Invent 2025)",
-		desc:  "Serverless Telegram bot on AWS Durable Functions. Two-Lambda arch: stateless webhook gateway + stateful durable function managing the full reminder lifecycle via checkpoint/replay — no DB, queues, or schedulers. Telegram update_id as execution name gives free idempotency. Amazon Bedrock Nova Lite (multimodal) for prescription parsing.",
-		stack: "Python 3.13 · AWS Durable Functions SDK · Amazon Bedrock Nova Lite · AWS Lambda · Telegram Bot API",
+		icon: "🤖", name: "AI Medicine Reminder Bot", org: "Personal Project",
+		desc:  "Serverless Telegram bot using AWS Durable Functions and Amazon Bedrock. Stateless/stateful two-Lambda architecture with checkpoint/replay for execution state recovery and structured multimodal prompt validation — zero idle cost.",
+		stack: "Python · AWS Durable Functions · Amazon Bedrock · AWS Lambda · Telegram Bot API",
 	},
 	{
-		icon: "🇦🇪", name: "Dubai CDA Sign Language Platform", org: "Dubai Government CDA (via Adfolks)",
-		desc:  "Bilingual EN/AR (RTL) event portal supporting Dubai's Guinness World Record Emirati Sign Language initiative. Features next-auth sign-in/up flows, reCAPTCHA v2 verification, admin analytics dashboards, capacity-tracked events, and a progressive quiz engine. Includes a backend PDF generator using headless Chrome to issue bilingual participation certificates.",
-		stack: "Next.js · PostgreSQL · SendGrid · reCAPTCHA v2 · Headless Chrome · Microsoft Azure · Docker",
+		icon: "🇦🇪", name: "Dubai CDA Sign Language Platform", org: "CDA, Dubai Government — Guinness World Record",
+		desc:  "Official government platform (dcsl.cda.gov.ae) that earned a Guinness World Record for highest online member participation. Bilingual (English/Arabic RTL), passwordless auth, event/quiz management, PostgreSQL schema with audit logging, Dockerised on Azure.",
+		stack: "Next.js · TypeScript · PostgreSQL · Docker · Azure · SendGrid · next-intl · reCAPTCHA",
 	},
 	{
-		icon: "🔀", name: "Xmigrate eBPF Replicator", org: "Xmigrate",
-		desc:  "Live block-level VM disk replication tool using eBPF to detect source changes. Multi-channel WebSocket Go dispatcher, lightweight C-shared migration plugins (AWS/Azure/GCP), and a Next.js 14 topology dashboard.",
-		stack: "Go · eBPF · Next.js 14 · Keycloak · WebSocket",
+		icon: "🔀", name: "Cross-Cloud VM Migration Platform", org: "Xmigrate",
+		desc:  "Live VM migration SaaS with eBPF-based block-level replication. Contributed FastAPI backend features, Keycloak SSO, Next.js topology dashboards, and SaaS frontend on Cloudflare.",
+		stack: "Python · FastAPI · Next.js 14 · TypeScript · Keycloak · PostgreSQL · AWS ECS Fargate · Cloudflare",
 	},
 	{
 		icon: "⛪", name: "Parish Directory REST API", org: "Personal",
@@ -274,12 +274,12 @@ var skillCats = []struct {
 	sty   lipgloss.Style
 	icon  string
 }{
-	{"Backend", []string{"Python", "FastAPI", "Flask", "Django", "Frappe", "Go (Gin)", "Node.js", "TypeScript", "Pandas/PyArrow", "Headless Chrome", "REST APIs", "Microservices", "WebSocket"}, sPink, "⬡"},
-	{"Frontend", []string{"Next.js 14/15/16", "React.js", "Tailwind CSS", "shadcn/ui", "Radix UI", "MUI", "Zod", "ZXing-JS"}, sCyan, "◈"},
-	{"Cloud & DevOps", []string{"AWS (ECS,RDS,Lambda,Cognito,SQS,S3,Athena,OpenSearch)", "GCP (BigQuery,IAM,GKE)", "Azure (Cost Mgmt,ARM,Multi-tenant)", "Docker", "Terraform", "Kubernetes", "Helm", "Ansible", "GitHub Actions", "Grafana/Loki/Prometheus"}, sYellow, "☁"},
-	{"Databases", []string{"PostgreSQL", "Neon DB", "MySQL", "SQLAlchemy", "MongoDB", "OpenSearch", "Redis"}, sGreen, "◉"},
-	{"Auth & Security", []string{"OAuth2", "OIDC", "JWT", "AWS Cognito", "Keycloak", "Secretless Architecture", "Azure AD Admin Consent", "Multi-tenant RBAC"}, sOrange, "🔐"},
-	{"AI / ML", []string{"OpenAI SDK", "Amazon Bedrock", "TensorFlow/Keras", "OpenCV", "LangChain", "Stable Diffusion"}, sPurple, "✦"},
+	{"Backend", []string{"Python", "FastAPI", "Flask", "Django", "Go (Gin)", "Node.js", "TypeScript", "Pandas/PyArrow", "Headless Chrome", "REST APIs", "Microservices", "WebSocket"}, sPink, "⬡"},
+	{"Frontend", []string{"Next.js", "React.js", "Tailwind CSS", "shadcn/ui", "Radix UI", "MUI", "Zod", "ZXing-JS"}, sCyan, "◈"},
+	{"Cloud & DevOps", []string{"AWS (ECS,EKS,RDS,Lambda,S3,Cognito,SQS,Athena,OpenSearch,ECR)", "GCP (BigQuery,IAM,GKE)", "Azure (Cost Mgmt,ARM)", "Docker", "Docker Compose", "Terraform", "Kubernetes", "Helm", "Ansible", "GitHub Actions", "CloudFormation", "Grafana/Loki/Prometheus", "Nginx"}, sYellow, "☁"},
+	{"Databases", []string{"PostgreSQL", "MySQL", "SQLAlchemy", "MongoDB", "OpenSearch", "Redis", "DynamoDB"}, sGreen, "◉"},
+	{"Auth & Security", []string{"OAuth2", "OIDC", "JWT", "AWS Cognito", "Keycloak", "Secretless Architecture", "Azure AD Admin Consent", "Multi-tenant RBAC", "IAM Policies"}, sOrange, "🔐"},
+	{"AI / ML", []string{"OpenAI", "Amazon Bedrock", "TensorFlow/Keras", "OpenCV", "LangChain", "Stable Diffusion", "Prompt Engineering"}, sPurple, "✦"},
 }
 
 // ─────────────────────────────────────────────────────────────── app state ────
@@ -343,7 +343,7 @@ func newModel(w, h int) model {
 		dirty:     true,
 		startTime: time.Now(),
 	}
-	if qr, err := qrcode.New("https://github.com/DrUnkeN-SoUL", qrcode.Medium); err == nil {
+	if qr, err := qrcode.New("https://www.mathewsshaji.com/", qrcode.Medium); err == nil {
 		m.qrBitmap = qr.Bitmap()
 	}
 	return m
@@ -919,7 +919,7 @@ func (m *model) renderAbout() string {
 		icon, label, val string
 		col              lipgloss.Color
 	}{
-		{"▸", "Currently", "Sole Dev @ Exotic-Green Austria  +  Backend Eng @ CloudPositive", cGreen},
+		{"▸", "Currently", "Full-Stack Developer @ Thoughtroutes · Nov 2023 – Present", cGreen},
 		{"▸", "Specialty", "Secretless multi-cloud onboarding · multi-tenant FastAPI · SQS pipelines", cCyan},
 		{"▸", "AI Tooling", "OpenAI SDK · Amazon Bedrock Nova Lite · LangChain · Stable Diffusion", cPurple},
 		{"▸", "Education", "BCA · Mahatma Gandhi University, Kerala · 2023", cYellow},
@@ -1230,7 +1230,7 @@ func (m *model) renderContact() string {
 		col              lipgloss.Color
 	}
 	contacts := []contactItem{
-		{"@", "Email", "mathewshaji96@gmail.com", cCyan},
+		{"@", "Email", "mail@mathewsshaji.com", cCyan},
 		{"~", "Location", "Kochi, Kerala, India", cYellow},
 		{"◈", "GitHub", "github.com/DrUnkeN-SoUL", cGreen},
 		{"◈", "LinkedIn", "linkedin.com/in/mathews-shaji", cPurple},
